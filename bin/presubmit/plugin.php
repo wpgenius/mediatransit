@@ -11,7 +11,7 @@
  * false while the plugin loads and MLEI_Admin::init() never runs: setup starts
  * it, or the Dashboard and own-screen checks would see no admin hooks.
  *
- * Media Library Export Import has no front end, so "render" is empty: setup
+ * MediaTransit has no front end, so "render" is empty: setup
  * runs an export and an import and returns the results, settings_page prints
  * Media > Export / Import, and own_screen checks its assets load there.
  *

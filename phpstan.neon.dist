@@ -9,7 +9,7 @@ parameters:
 	level: 5
 	phpVersion: 70400
 	paths:
-		- media-library-export-import.php
+		- mediatransit.php
 		- uninstall.php
 		- includes
 	bootstrapFiles:

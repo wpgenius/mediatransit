@@ -1,9 +1,9 @@
 {
-	"name": "wpgenius/media-library-export-import",
+	"name": "wpgenius/mediatransit",
 	"description": "Move your media library to another site with a CSV file, or transfer media between subsites of a multisite network.",
 	"type": "wordpress-plugin",
 	"license": "GPL-3.0-or-later",
-	"homepage": "https://github.com/wpgenius/media-library-export-import",
+	"homepage": "https://github.com/wpgenius/mediatransit",
 	"require": {
 		"php": ">=7.4"
 	},
@@ -31,7 +31,7 @@
 		"lint": "parallel-lint --exclude vendor --exclude node_modules .",
 		"phpcs": "phpcs",
 		"phpcbf": "phpcbf",
-		"make-pot": "wp i18n make-pot . languages/media-library-export-import.pot --slug=media-library-export-import --domain=media-library-export-import --exclude=tests,vendor,node_modules,release,.claude,bin",
+		"make-pot": "wp i18n make-pot . languages/mediatransit.pot --slug=mediatransit --domain=mediatransit --exclude=tests,vendor,node_modules,release,.claude,bin",
 		"phpstan": "phpstan analyse --memory-limit=1G"
 	},
 	"scripts-descriptions": {

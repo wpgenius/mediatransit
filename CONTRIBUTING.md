@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve Media Library Export Import.
+Thanks for helping improve MediaTransit.
 
 ## How a change gets in
 

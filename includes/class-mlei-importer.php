@@ -76,7 +76,7 @@ class MLEI_Importer {
 
 		$type = wp_check_filetype( wp_basename( $file ) );
 		if ( empty( $type['type'] ) ) {
-			$result['message'] = __( 'This file type is not allowed on this site.', 'media-library-export-import' );
+			$result['message'] = __( 'This file type is not allowed on this site.', 'mediatransit' );
 			return $result;
 		}
 
@@ -97,10 +97,10 @@ class MLEI_Importer {
 			}
 			$status = 'downloaded';
 		} elseif ( $conflict ) {
-			$result['message'] = __( 'A different file already uses this path on this site. Allow downloads to import it under a new name.', 'media-library-export-import' );
+			$result['message'] = __( 'A different file already uses this path on this site. Allow downloads to import it under a new name.', 'mediatransit' );
 			return $result;
 		} else {
-			$result['message'] = __( 'The file is not in the uploads folder of this site.', 'media-library-export-import' );
+			$result['message'] = __( 'The file is not in the uploads folder of this site.', 'mediatransit' );
 			return $result;
 		}
 
@@ -179,7 +179,7 @@ class MLEI_Importer {
 	public static function clean_relative_path( $file ) {
 		$file = ltrim( wp_normalize_path( (string) $file ), '/' );
 		if ( '' === $file || 0 !== validate_file( $file ) || false !== strpos( $file, "\0" ) ) {
-			return new WP_Error( 'mlei_bad_path', __( 'The file path is not valid.', 'media-library-export-import' ) );
+			return new WP_Error( 'mlei_bad_path', __( 'The file path is not valid.', 'mediatransit' ) );
 		}
 		return $file;
 	}
@@ -213,7 +213,7 @@ class MLEI_Importer {
 	 */
 	private static function download( $url, $file, array $uploads ) {
 		if ( ! wp_http_validate_url( $url ) ) {
-			return new WP_Error( 'mlei_bad_url', __( 'The source URL is not valid.', 'media-library-export-import' ) );
+			return new WP_Error( 'mlei_bad_url', __( 'The source URL is not valid.', 'mediatransit' ) );
 		}
 
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -227,13 +227,13 @@ class MLEI_Importer {
 		$tmp     = download_url( $url, $timeout );
 		if ( is_wp_error( $tmp ) ) {
 			/* translators: %s: error message. */
-			return new WP_Error( 'mlei_download', sprintf( __( 'Download failed: %s', 'media-library-export-import' ), $tmp->get_error_message() ) );
+			return new WP_Error( 'mlei_download', sprintf( __( 'Download failed: %s', 'mediatransit' ), $tmp->get_error_message() ) );
 		}
 
 		$check = wp_check_filetype_and_ext( $tmp, wp_basename( $file ) );
 		if ( ( empty( $check['type'] ) || empty( $check['ext'] ) ) && ! current_user_can( 'unfiltered_upload' ) ) {
 			wp_delete_file( $tmp );
-			return new WP_Error( 'mlei_download_type', __( 'The downloaded file does not match its file type.', 'media-library-export-import' ) );
+			return new WP_Error( 'mlei_download_type', __( 'The downloaded file does not match its file type.', 'mediatransit' ) );
 		}
 
 		$path = self::place_file( $tmp, $file, $uploads, true );
@@ -258,7 +258,7 @@ class MLEI_Importer {
 			$dir = $uploads['basedir'];
 		}
 		if ( ! wp_mkdir_p( $dir ) ) {
-			return new WP_Error( 'mlei_mkdir', __( 'The upload folder could not be created.', 'media-library-export-import' ) );
+			return new WP_Error( 'mlei_mkdir', __( 'The upload folder could not be created.', 'mediatransit' ) );
 		}
 
 		$name = wp_unique_filename( $dir, wp_basename( $file ) );
@@ -270,7 +270,7 @@ class MLEI_Importer {
 			$ok = @copy( $source, $dest ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 		}
 		if ( ! $ok ) {
-			return new WP_Error( 'mlei_copy', __( 'The file could not be saved in the uploads folder.', 'media-library-export-import' ) );
+			return new WP_Error( 'mlei_copy', __( 'The file could not be saved in the uploads folder.', 'mediatransit' ) );
 		}
 
 		$stat = stat( dirname( $dest ) );
