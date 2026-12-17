@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="Media Library Export Import">
+<ruleset name="MediaTransit">
 	<description>Coding standards for this plugin.</description>
 
 	<file>.</file>
@@ -33,7 +33,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="media-library-export-import"/>
+				<element value="mediatransit"/>
 			</property>
 		</properties>
 	</rule>

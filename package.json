@@ -1,5 +1,5 @@
 {
-	"name": "media-library-export-import",
+	"name": "mediatransit",
 	"version": "1.0.0",
 	"private": true,
 	"description": "Move your media library to another site with a CSV file, or transfer media between subsites of a multisite network.",

@@ -1,6 +1,6 @@
-# Media Library Export Import
+# MediaTransit – Media Library Export & Import
 
-[![Latest release](https://img.shields.io/github/v/release/wpgenius/media-library-export-import)](https://github.com/wpgenius/media-library-export-import/releases/latest) [![CI](https://github.com/wpgenius/media-library-export-import/actions/workflows/ci.yml/badge.svg)](https://github.com/wpgenius/media-library-export-import/actions/workflows/ci.yml) [![Release](https://github.com/wpgenius/media-library-export-import/actions/workflows/release.yml/badge.svg)](https://github.com/wpgenius/media-library-export-import/actions/workflows/release.yml) [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE) [![Try it in your browser](https://img.shields.io/badge/WordPress_Playground-Try_it_in_your_browser-3858e9?logo=wordpress)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgenius/media-library-export-import/main/.wordpress-org/blueprints/blueprint.json)
+[![Latest release](https://img.shields.io/github/v/release/wpgenius/mediatransit)](https://github.com/wpgenius/mediatransit/releases/latest) [![CI](https://github.com/wpgenius/mediatransit/actions/workflows/ci.yml/badge.svg)](https://github.com/wpgenius/mediatransit/actions/workflows/ci.yml) [![Release](https://github.com/wpgenius/mediatransit/actions/workflows/release.yml/badge.svg)](https://github.com/wpgenius/mediatransit/actions/workflows/release.yml) [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE) [![Try it in your browser](https://img.shields.io/badge/WordPress_Playground-Try_it_in_your_browser-3858e9?logo=wordpress)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgenius/mediatransit/main/.wordpress-org/blueprints/blueprint.json)
 
 WordPress plugin that exports a media library to a CSV file and imports it into another site, or transfers media between subsites of a multisite network.
 
@@ -13,7 +13,7 @@ Requires WordPress 6.2+ and PHP 7.4+. See [readme.txt](readme.txt) for the full 
 
 ## Try it in your browser
 
-[**Open the demo in WordPress Playground**](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgenius/media-library-export-import/main/.wordpress-org/blueprints/blueprint.json): it installs the latest release with a few sample images and opens *Media → Export / Import*. Playground runs a single site, so the network transfer screen isn't in the demo.
+[**Open the demo in WordPress Playground**](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/wpgenius/mediatransit/main/.wordpress-org/blueprints/blueprint.json): it installs the latest release with a few sample images and opens *Media → Export / Import*. Playground runs a single site, so the network transfer screen isn't in the demo.
 
 ## Filters
 

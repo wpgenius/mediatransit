@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class MLEI_Admin {
 
-	const PAGE         = 'media-library-export-import';
+	const PAGE         = 'mediatransit';
 	const NETWORK_PAGE = 'media-library-transfer';
 	const NONCE        = 'mlei_ajax';
 
@@ -38,8 +38,8 @@ class MLEI_Admin {
 	 */
 	public static function add_menu() {
 		add_media_page(
-			__( 'Media Library Export Import', 'media-library-export-import' ),
-			__( 'Export / Import', 'media-library-export-import' ),
+			__( 'MediaTransit', 'mediatransit' ),
+			__( 'Export / Import', 'mediatransit' ),
 			'manage_options',
 			self::PAGE,
 			array( __CLASS__, 'render_page' )
@@ -52,8 +52,8 @@ class MLEI_Admin {
 	public static function add_network_menu() {
 		add_submenu_page(
 			'sites.php',
-			__( 'Media Transfer', 'media-library-export-import' ),
-			__( 'Media Transfer', 'media-library-export-import' ),
+			__( 'Media Transfer', 'mediatransit' ),
+			__( 'Media Transfer', 'mediatransit' ),
 			'manage_network_options',
 			self::NETWORK_PAGE,
 			array( __CLASS__, 'render_network_page' )
@@ -68,7 +68,7 @@ class MLEI_Admin {
 	 */
 	public static function action_links( $links ) {
 		$url = admin_url( 'upload.php?page=' . self::PAGE );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Export / Import', 'media-library-export-import' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Export / Import', 'mediatransit' ) . '</a>' );
 		return $links;
 	}
 
@@ -98,14 +98,14 @@ class MLEI_Admin {
 					admin_url( 'admin-post.php' )
 				),
 				'i18n'    => array(
-					'starting' => __( 'Preparing…', 'media-library-export-import' ),
+					'starting' => __( 'Preparing…', 'mediatransit' ),
 					/* translators: 1: rows done, 2: total rows. */
-					'progress' => __( '%1$s of %2$s processed', 'media-library-export-import' ),
-					'done'     => __( 'Finished.', 'media-library-export-import' ),
-					'error'    => __( 'The request failed. Check your connection and resume.', 'media-library-export-import' ),
-					'leave'    => __( 'The import is still running. Leave anyway?', 'media-library-export-import' ),
-					'noFile'   => __( 'Choose a CSV file first.', 'media-library-export-import' ),
-					'sameSite' => __( 'Choose two different sites.', 'media-library-export-import' ),
+					'progress' => __( '%1$s of %2$s processed', 'mediatransit' ),
+					'done'     => __( 'Finished.', 'mediatransit' ),
+					'error'    => __( 'The request failed. Check your connection and resume.', 'mediatransit' ),
+					'leave'    => __( 'The import is still running. Leave anyway?', 'mediatransit' ),
+					'noFile'   => __( 'Choose a CSV file first.', 'mediatransit' ),
+					'sameSite' => __( 'Choose two different sites.', 'mediatransit' ),
 					'statuses' => self::status_labels(),
 				),
 			)
@@ -119,11 +119,11 @@ class MLEI_Admin {
 	 */
 	private static function status_labels() {
 		return array(
-			'existing'   => __( 'Already in library', 'media-library-export-import' ),
-			'registered' => __( 'Registered', 'media-library-export-import' ),
-			'copied'     => __( 'Copied', 'media-library-export-import' ),
-			'downloaded' => __( 'Downloaded', 'media-library-export-import' ),
-			'failed'     => __( 'Failed', 'media-library-export-import' ),
+			'existing'   => __( 'Already in library', 'mediatransit' ),
+			'registered' => __( 'Registered', 'mediatransit' ),
+			'copied'     => __( 'Copied', 'mediatransit' ),
+			'downloaded' => __( 'Downloaded', 'mediatransit' ),
+			'failed'     => __( 'Failed', 'mediatransit' ),
 		);
 	}
 
@@ -143,27 +143,27 @@ class MLEI_Admin {
 		}
 		?>
 		<div class="wrap mlei">
-			<h1><?php esc_html_e( 'Media Library Export Import', 'media-library-export-import' ); ?></h1>
+			<h1><?php esc_html_e( 'MediaTransit', 'mediatransit' ); ?></h1>
 
 			<?php if ( is_multisite() && current_user_can( 'manage_network_options' ) ) : ?>
 				<div class="notice notice-info inline"><p>
 					<?php
 					printf(
 						/* translators: %s: link to the network media transfer page. */
-						esc_html__( 'Moving media between subsites of this network? %s copies files directly, without a CSV file.', 'media-library-export-import' ),
-						'<a href="' . esc_url( network_admin_url( 'sites.php?page=' . self::NETWORK_PAGE ) ) . '">' . esc_html__( 'Media Transfer', 'media-library-export-import' ) . '</a>'
+						esc_html__( 'Moving media between subsites of this network? %s copies files directly, without a CSV file.', 'mediatransit' ),
+						'<a href="' . esc_url( network_admin_url( 'sites.php?page=' . self::NETWORK_PAGE ) ) . '">' . esc_html__( 'Media Transfer', 'mediatransit' ) . '</a>'
 					);
 					?>
 				</p></div>
 			<?php endif; ?>
 
 			<div class="mlei-card">
-				<h2><?php esc_html_e( '1. Export', 'media-library-export-import' ); ?></h2>
+				<h2><?php esc_html_e( '1. Export', 'mediatransit' ); ?></h2>
 				<p>
 					<?php
 					printf(
 						/* translators: %s: number of media items. */
-						esc_html( _n( 'Download a CSV file listing the %s item in this media library: file URL, path, title, caption, description, alt text and upload date.', 'Download a CSV file listing the %s items in this media library: file URL, path, title, caption, description, alt text and upload date.', $total, 'media-library-export-import' ) ),
+						esc_html( _n( 'Download a CSV file listing the %s item in this media library: file URL, path, title, caption, description, alt text and upload date.', 'Download a CSV file listing the %s items in this media library: file URL, path, title, caption, description, alt text and upload date.', $total, 'mediatransit' ) ),
 						esc_html( number_format_i18n( $total ) )
 					);
 					?>
@@ -171,30 +171,30 @@ class MLEI_Admin {
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="mlei_export" />
 					<?php wp_nonce_field( 'mlei_export' ); ?>
-					<?php submit_button( __( 'Download export CSV', 'media-library-export-import' ), 'secondary', 'submit', false ); ?>
+					<?php submit_button( __( 'Download export CSV', 'mediatransit' ), 'secondary', 'submit', false ); ?>
 				</form>
 			</div>
 
 			<div class="mlei-card">
-				<h2><?php esc_html_e( '2. Import', 'media-library-export-import' ); ?></h2>
-				<p><?php esc_html_e( 'Upload a CSV file exported from another site. For each item the importer:', 'media-library-export-import' ); ?></p>
+				<h2><?php esc_html_e( '2. Import', 'mediatransit' ); ?></h2>
+				<p><?php esc_html_e( 'Upload a CSV file exported from another site. For each item the importer:', 'mediatransit' ); ?></p>
 				<ul class="mlei-list">
-					<li><?php esc_html_e( 'skips it if this library already has an item for the same file,', 'media-library-export-import' ); ?></li>
-					<li><?php esc_html_e( 'registers the file if you have already copied it into this site’s uploads folder (same year/month path),', 'media-library-export-import' ); ?></li>
-					<li><?php esc_html_e( 'otherwise downloads it from its original URL, if you allow it below.', 'media-library-export-import' ); ?></li>
+					<li><?php esc_html_e( 'skips it if this library already has an item for the same file,', 'mediatransit' ); ?></li>
+					<li><?php esc_html_e( 'registers the file if you have already copied it into this site’s uploads folder (same year/month path),', 'mediatransit' ); ?></li>
+					<li><?php esc_html_e( 'otherwise downloads it from its original URL, if you allow it below.', 'mediatransit' ); ?></li>
 				</ul>
 				<form id="mlei-import-form" class="mlei-form" enctype="multipart/form-data">
 					<p>
-						<label for="mlei-csv"><strong><?php esc_html_e( 'CSV file', 'media-library-export-import' ); ?></strong></label><br />
+						<label for="mlei-csv"><strong><?php esc_html_e( 'CSV file', 'mediatransit' ); ?></strong></label><br />
 						<input type="file" id="mlei-csv" name="csv" accept=".csv,text/csv" required />
 					</p>
 					<p>
 						<label>
 							<input type="checkbox" name="download" value="1" checked />
-							<?php esc_html_e( 'Download files that are missing on this site from their original URL', 'media-library-export-import' ); ?>
+							<?php esc_html_e( 'Download files that are missing on this site from their original URL', 'mediatransit' ); ?>
 						</label>
 					</p>
-					<?php submit_button( __( 'Start import', 'media-library-export-import' ), 'primary', 'submit', false ); ?>
+					<?php submit_button( __( 'Start import', 'mediatransit' ), 'primary', 'submit', false ); ?>
 				</form>
 				<?php self::render_progress(); ?>
 			</div>
@@ -218,21 +218,21 @@ class MLEI_Admin {
 		);
 		?>
 		<div class="wrap mlei">
-			<h1><?php esc_html_e( 'Media Transfer', 'media-library-export-import' ); ?></h1>
+			<h1><?php esc_html_e( 'Media Transfer', 'mediatransit' ); ?></h1>
 			<div class="mlei-card">
-				<p><?php esc_html_e( 'Copy every media item from one site of this network to another. Files are copied on the server and keep their year/month path; items the target site already has are skipped. Posts and pages are not changed: download the ID mapping file at the end if you need to update references.', 'media-library-export-import' ); ?></p>
+				<p><?php esc_html_e( 'Copy every media item from one site of this network to another. Files are copied on the server and keep their year/month path; items the target site already has are skipped. Posts and pages are not changed: download the ID mapping file at the end if you need to update references.', 'mediatransit' ); ?></p>
 				<form id="mlei-transfer-form" class="mlei-form">
 					<table class="form-table" role="presentation">
 						<tr>
-							<th scope="row"><label for="mlei-source"><?php esc_html_e( 'Copy media from', 'media-library-export-import' ); ?></label></th>
+							<th scope="row"><label for="mlei-source"><?php esc_html_e( 'Copy media from', 'mediatransit' ); ?></label></th>
 							<td><?php self::site_select( 'mlei-source', 'source', $sites ); ?></td>
 						</tr>
 						<tr>
-							<th scope="row"><label for="mlei-target"><?php esc_html_e( 'Into', 'media-library-export-import' ); ?></label></th>
+							<th scope="row"><label for="mlei-target"><?php esc_html_e( 'Into', 'mediatransit' ); ?></label></th>
 							<td><?php self::site_select( 'mlei-target', 'target', $sites ); ?></td>
 						</tr>
 					</table>
-					<?php submit_button( __( 'Start transfer', 'media-library-export-import' ), 'primary', 'submit', false ); ?>
+					<?php submit_button( __( 'Start transfer', 'mediatransit' ), 'primary', 'submit', false ); ?>
 				</form>
 				<?php self::render_progress(); ?>
 			</div>
@@ -249,7 +249,7 @@ class MLEI_Admin {
 	 */
 	private static function site_select( $id, $name, array $sites ) {
 		echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" required>';
-		echo '<option value="">' . esc_html__( '— Select a site —', 'media-library-export-import' ) . '</option>';
+		echo '<option value="">' . esc_html__( '— Select a site —', 'mediatransit' ) . '</option>';
 		foreach ( $sites as $site ) {
 			$label = $site->blogname ? $site->blogname . ' (' . $site->domain . $site->path . ')' : $site->domain . $site->path;
 			echo '<option value="' . esc_attr( $site->blog_id ) . '">' . esc_html( $label ) . '</option>';
@@ -266,16 +266,16 @@ class MLEI_Admin {
 			<div class="mlei-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
 			<p class="mlei-status" aria-live="polite"></p>
 			<p class="mlei-actions">
-				<button type="button" class="button mlei-resume" hidden><?php esc_html_e( 'Resume', 'media-library-export-import' ); ?></button>
-				<a class="button button-primary mlei-map" href="#" hidden><?php esc_html_e( 'Download ID mapping CSV', 'media-library-export-import' ); ?></a>
+				<button type="button" class="button mlei-resume" hidden><?php esc_html_e( 'Resume', 'mediatransit' ); ?></button>
+				<a class="button button-primary mlei-map" href="#" hidden><?php esc_html_e( 'Download ID mapping CSV', 'mediatransit' ); ?></a>
 			</p>
 			<table class="widefat striped mlei-results">
 				<thead>
 					<tr>
-						<th><?php esc_html_e( 'Old ID', 'media-library-export-import' ); ?></th>
-						<th><?php esc_html_e( 'Status', 'media-library-export-import' ); ?></th>
-						<th><?php esc_html_e( 'New ID', 'media-library-export-import' ); ?></th>
-						<th><?php esc_html_e( 'New URL / message', 'media-library-export-import' ); ?></th>
+						<th><?php esc_html_e( 'Old ID', 'mediatransit' ); ?></th>
+						<th><?php esc_html_e( 'Status', 'mediatransit' ); ?></th>
+						<th><?php esc_html_e( 'New ID', 'mediatransit' ); ?></th>
+						<th><?php esc_html_e( 'New URL / message', 'mediatransit' ); ?></th>
 					</tr>
 				</thead>
 				<tbody></tbody>
@@ -290,7 +290,7 @@ class MLEI_Admin {
 	public static function handle_export() {
 		check_admin_referer( 'mlei_export' );
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to export media.', 'media-library-export-import' ), 403 );
+			wp_die( esc_html__( 'Sorry, you are not allowed to export media.', 'mediatransit' ), 403 );
 		}
 		MLEI_Exporter::download();
 		exit;
@@ -304,7 +304,7 @@ class MLEI_Admin {
 		$job_id = isset( $_GET['job'] ) ? sanitize_key( wp_unslash( $_GET['job'] ) ) : '';
 		$job    = MLEI_Jobs::get( $job_id );
 		if ( ! $job || ! self::can_run( $job ) ) {
-			wp_die( esc_html__( 'This import was not found or has expired.', 'media-library-export-import' ), 404 );
+			wp_die( esc_html__( 'This import was not found or has expired.', 'mediatransit' ), 404 );
 		}
 
 		$rows = array();
@@ -326,18 +326,18 @@ class MLEI_Admin {
 	public static function ajax_start_import() {
 		check_ajax_referer( self::NONCE, 'nonce' );
 		if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'upload_files' ) ) {
-			self::fail( __( 'Sorry, you are not allowed to import media.', 'media-library-export-import' ), 403 );
+			self::fail( __( 'Sorry, you are not allowed to import media.', 'mediatransit' ), 403 );
 		}
 
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- File upload array; fields are validated below.
 		$upload = isset( $_FILES['csv'] ) ? $_FILES['csv'] : null;
 		if ( ! $upload || ! isset( $upload['error'], $upload['tmp_name'], $upload['name'] ) || UPLOAD_ERR_OK !== (int) $upload['error'] || ! is_uploaded_file( $upload['tmp_name'] ) ) {
-			self::fail( __( 'The CSV file was not uploaded.', 'media-library-export-import' ) );
+			self::fail( __( 'The CSV file was not uploaded.', 'mediatransit' ) );
 		}
 
 		$check = wp_check_filetype( sanitize_file_name( $upload['name'] ), array( 'csv' => 'text/csv' ) );
 		if ( 'csv' !== $check['ext'] ) {
-			self::fail( __( 'Please upload a .csv file.', 'media-library-export-import' ) );
+			self::fail( __( 'Please upload a .csv file.', 'mediatransit' ) );
 		}
 
 		$rows = MLEI_CSV::parse( $upload['tmp_name'] );
@@ -367,18 +367,18 @@ class MLEI_Admin {
 	public static function ajax_start_transfer() {
 		check_ajax_referer( self::NONCE, 'nonce' );
 		if ( ! is_multisite() || ! current_user_can( 'manage_network_options' ) ) {
-			self::fail( __( 'Sorry, you are not allowed to transfer media.', 'media-library-export-import' ), 403 );
+			self::fail( __( 'Sorry, you are not allowed to transfer media.', 'mediatransit' ), 403 );
 		}
 
 		$source = isset( $_POST['source'] ) ? absint( $_POST['source'] ) : 0;
 		$target = isset( $_POST['target'] ) ? absint( $_POST['target'] ) : 0;
 		if ( ! $source || ! $target || $source === $target || ! get_site( $source ) || ! get_site( $target ) ) {
-			self::fail( __( 'Choose two different sites.', 'media-library-export-import' ) );
+			self::fail( __( 'Choose two different sites.', 'mediatransit' ) );
 		}
 
 		$rows = MLEI_Exporter::get_rows( $source, true );
 		if ( empty( $rows ) ) {
-			self::fail( __( 'The source site has no media.', 'media-library-export-import' ) );
+			self::fail( __( 'The source site has no media.', 'mediatransit' ) );
 		}
 
 		$job_id = MLEI_Jobs::create(
@@ -408,10 +408,10 @@ class MLEI_Admin {
 		$job_id = isset( $_POST['job'] ) ? sanitize_key( wp_unslash( $_POST['job'] ) ) : '';
 		$job    = MLEI_Jobs::get( $job_id );
 		if ( ! $job ) {
-			self::fail( __( 'This import was not found or has expired.', 'media-library-export-import' ), 404 );
+			self::fail( __( 'This import was not found or has expired.', 'mediatransit' ), 404 );
 		}
 		if ( ! self::can_run( $job ) ) {
-			self::fail( __( 'Sorry, you are not allowed to run this import.', 'media-library-export-import' ), 403 );
+			self::fail( __( 'Sorry, you are not allowed to run this import.', 'mediatransit' ), 403 );
 		}
 
 		$switched = false;

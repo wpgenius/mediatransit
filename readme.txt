@@ -1,8 +1,8 @@
-=== Media Library Export Import ===
+=== MediaTransit – Media Library Export & Import ===
 Contributors: mkrndmane
 Tags: media, export, import, migration, multisite
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.2
 License: GPLv3 or later
@@ -12,7 +12,7 @@ Move your media library to another site with a CSV file, or transfer media betwe
 
 == Description ==
 
-Media Library Export Import copies media library items from one WordPress site to another, keeping each file's year/month path so existing file URLs stay the same.
+MediaTransit copies media library items from one WordPress site to another, keeping each file's year/month path so existing file URLs stay the same.
 
 **Export**
 
