@@ -4,7 +4,7 @@ Tags: media, export, import, migration, multisite
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -86,6 +86,11 @@ Only when you import a CSV file with "Download files that are missing" ticked: f
 Export and import need the `manage_options` and `upload_files` capabilities (administrators). The network transfer needs `manage_network_options` (super admins).
 
 == Changelog ==
+
+= 1.0.3 - 2026-12-17 =
+
+* Maintenance: Rename the plugin to MediaTransit – Media Library Export & Import
+* Maintenance: Readme says tested up to WordPress 7.2
 
 = 1.0.2 - 2026-11-27 =
 
