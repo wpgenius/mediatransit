@@ -4,7 +4,7 @@ Tags: media, export, import, migration, multisite
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -86,6 +86,11 @@ Only when you import a CSV file with "Download files that are missing" ticked: f
 Export and import need the `manage_options` and `upload_files` capabilities (administrators). The network transfer needs `manage_network_options` (super admins).
 
 == Changelog ==
+
+= 1.0.4 - 2026-12-25 =
+
+* Fix: Readme description no longer says file URLs stay the same
+* Fix: Importer doesn't load core admin files itself
 
 = 1.0.3 - 2026-12-17 =
 
