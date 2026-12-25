@@ -12,7 +12,7 @@ Move your media library to another site with a CSV file, or transfer media betwe
 
 == Description ==
 
-MediaTransit copies media library items from one WordPress site to another, keeping each file's year/month path so existing file URLs stay the same.
+MediaTransit copies media library items from one WordPress site to another. Each file keeps its year/month path inside the uploads folder, so its URL changes only to the target site's domain. If a different file already uses that path, the file is saved under a new name, and the ID mapping CSV lists every new URL.
 
 **Export**
 

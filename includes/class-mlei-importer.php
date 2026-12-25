@@ -216,8 +216,6 @@ class MLEI_Importer {
 			return new WP_Error( 'mlei_bad_url', __( 'The source URL is not valid.', 'mediatransit' ) );
 		}
 
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-
 		/**
 		 * Filters the timeout, in seconds, for downloading one file from its source URL.
 		 *
@@ -322,7 +320,6 @@ class MLEI_Importer {
 			update_post_meta( $id, '_wp_attachment_image_alt', $row['alt'] );
 		}
 
-		require_once ABSPATH . 'wp-admin/includes/image.php';
 		wp_raise_memory_limit( 'image' );
 		wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $path ) );
 
