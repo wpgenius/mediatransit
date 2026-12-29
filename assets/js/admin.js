@@ -100,10 +100,11 @@
 					setProgress( res.pos, res.total );
 					if ( res.done ) {
 						running = false;
-						status.textContent =
-							format( i18n.progress, res.pos, res.total ) +
-							' ' +
-							i18n.done;
+						status.textContent = format(
+							i18n.done,
+							res.pos,
+							res.total
+						);
 						map.href =
 							cfg.mapUrl + '&job=' + encodeURIComponent( job );
 						map.hidden = false;

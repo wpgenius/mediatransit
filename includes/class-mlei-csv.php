@@ -25,6 +25,11 @@ class MLEI_CSV {
 	const MAP_COLUMNS = array( 'old_id', 'new_id', 'status', 'old_url', 'new_url', 'message' );
 
 	/**
+	 * First characters that make a spreadsheet run a cell as a formula.
+	 */
+	const FORMULA_CHARS = "=+-@\t\r\n";
+
+	/**
 	 * Parse an export CSV into normalized rows.
 	 *
 	 * @param string $path Path to the CSV file.
@@ -34,13 +39,13 @@ class MLEI_CSV {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Reading an uploaded temp file line by line.
 		$handle = fopen( $path, 'r' );
 		if ( ! $handle ) {
-			return new WP_Error( 'mlei_csv_open', __( 'The CSV file could not be read.', 'media-library-export-import' ) );
+			return new WP_Error( 'mlei_csv_open', __( 'The CSV file could not be read.', 'mediatransit' ) );
 		}
 
 		$header = fgetcsv( $handle, 0, ',', '"', '\\' );
 		if ( ! is_array( $header ) ) {
 			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-			return new WP_Error( 'mlei_csv_empty', __( 'The CSV file is empty.', 'media-library-export-import' ) );
+			return new WP_Error( 'mlei_csv_empty', __( 'The CSV file is empty.', 'mediatransit' ) );
 		}
 
 		$header    = array_map( array( __CLASS__, 'normalize_header' ), $header );
@@ -48,7 +53,7 @@ class MLEI_CSV {
 
 		if ( ! in_array( 'url', $header, true ) && ! in_array( 'file', $header, true ) ) {
 			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-			return new WP_Error( 'mlei_csv_header', __( 'The CSV file needs a "url" or "file" column. Use a file created by the export on this page.', 'media-library-export-import' ) );
+			return new WP_Error( 'mlei_csv_header', __( 'The CSV file needs a "url" or "file" column. Use a file created by the export on this page.', 'mediatransit' ) );
 		}
 
 		$rows = array();
@@ -68,7 +73,7 @@ class MLEI_CSV {
 		fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 
 		if ( empty( $rows ) ) {
-			return new WP_Error( 'mlei_csv_rows', __( 'The CSV file has no media rows.', 'media-library-export-import' ) );
+			return new WP_Error( 'mlei_csv_rows', __( 'The CSV file has no media rows.', 'mediatransit' ) );
 		}
 
 		return $rows;
@@ -162,7 +167,7 @@ class MLEI_CSV {
 	 */
 	private static function protect_cell( $value ) {
 		$value = (string) $value;
-		if ( '' !== $value && false !== strpos( '=+-@', $value[0] ) ) {
+		if ( '' !== $value && false !== strpos( self::FORMULA_CHARS, $value[0] ) ) {
 			return "'" . $value;
 		}
 		return $value;
@@ -175,7 +180,7 @@ class MLEI_CSV {
 	 * @return string
 	 */
 	private static function unprotect_cell( $value ) {
-		if ( strlen( $value ) > 1 && "'" === $value[0] && false !== strpos( '=+-@', $value[1] ) ) {
+		if ( strlen( $value ) > 1 && "'" === $value[0] && false !== strpos( self::FORMULA_CHARS, $value[1] ) ) {
 			return substr( $value, 1 );
 		}
 		return $value;

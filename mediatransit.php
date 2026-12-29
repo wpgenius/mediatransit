@@ -1,16 +1,16 @@
 <?php
 /**
- * Plugin Name:       Media Library Export Import
- * Plugin URI:        https://github.com/wpgenius/media-library-export-import
+ * Plugin Name:       MediaTransit – Media Library Export & Import
+ * Plugin URI:        https://github.com/wpgenius/mediatransit
  * Description:       Move your media library to another site with a CSV file, or transfer media between subsites of a multisite network.
- * Version:           1.0.2
+ * Version:           1.0.6
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Makarand Mane
  * Author URI:        https://profiles.wordpress.org/mkrndmane/
  * License:           GPLv3 or later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
- * Text Domain:       media-library-export-import
+ * Text Domain:       mediatransit
  *
  * @package MediaLibraryExportImport
  */
@@ -33,7 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MLEI_VERSION', '1.0.2' );
+define( 'MLEI_VERSION', '1.0.6' );
 define( 'MLEI_FILE', __FILE__ );
 define( 'MLEI_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MLEI_URL', plugin_dir_url( __FILE__ ) );

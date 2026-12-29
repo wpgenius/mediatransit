@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve Media Library Export Import.
+Thanks for helping improve MediaTransit.
 
 ## How a change gets in
 
@@ -37,10 +37,12 @@ then open http://localhost:8000.
 |---|---|
 | `composer lint` | PHP syntax |
 | `composer phpcs` | WordPress Coding Standards (`composer phpcbf` fixes most issues) |
+| `composer security` | Every security finding: escaping, input, nonces, prepared SQL |
 | `composer phpstan` | Static analysis |
 | `npm run lint` | JS and CSS |
 
-CI runs the same checks, plus WordPress Plugin Check, on every pull request.
+CI runs the same checks, plus WordPress Plugin Check, on every pull request. Its
+Security job fails only on security errors in lines the pull request adds or edits.
 
 ## Code style
 
