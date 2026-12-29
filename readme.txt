@@ -4,7 +4,7 @@ Tags: media, export, import, migration, multisite
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -92,6 +92,13 @@ Export and import need the `manage_options` and `upload_files` capabilities (adm
 3. Copy media between two sites of a multisite network.
 
 == Changelog ==
+
+= 1.0.6 - 2026-12-29 =
+
+* Security: Stricter checks on imported files
+* Security: Exported CSV files are safer to open in a spreadsheet
+* Fix: Import keeps backslashes in titles, captions and alt text
+* Fix: Import shows a clearer message when it finishes
 
 = 1.0.5 - 2026-12-29 =
 
