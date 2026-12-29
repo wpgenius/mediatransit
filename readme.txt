@@ -85,6 +85,12 @@ Only when you import a CSV file with "Download files that are missing" ticked: f
 
 Export and import need the `manage_options` and `upload_files` capabilities (administrators). The network transfer needs `manage_network_options` (super admins).
 
+== Screenshots ==
+
+1. Export a media library to a CSV file, or import one from another site.
+2. A finished import: the result for each item, and the ID mapping download.
+3. Copy media between two sites of a multisite network.
+
 == Changelog ==
 
 = 1.0.4 - 2026-12-25 =

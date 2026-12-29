@@ -34,7 +34,7 @@ pre-submission checks and the security sniffs on the lines a change touches.
 - `includes/class-mlei-importer.php`: imports one item. `class-mlei-jobs.php`: stored import jobs.
 - `assets/`: CSS and JS, shipped as written.
 - `bin/`: developer scripts. `.github/`: CI, release and deploy workflows.
-- `.wordpress-org/`: the Playground demo.
+- `.wordpress-org/`: WordPress.org icon, banner and screenshots, and the Playground demo.
 - `.distignore` decides what ships: anything not listed there is in the zip.
 
 ## Rules for this repo
