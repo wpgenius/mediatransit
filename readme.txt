@@ -4,7 +4,7 @@ Tags: media, export, import, migration, multisite
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -92,6 +92,10 @@ Export and import need the `manage_options` and `upload_files` capabilities (adm
 3. Copy media between two sites of a multisite network.
 
 == Changelog ==
+
+= 1.0.5 - 2026-12-29 =
+
+* Maintenance: Readme describes the screenshots
 
 = 1.0.4 - 2026-12-25 =
 
