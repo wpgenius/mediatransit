@@ -4,7 +4,7 @@ Tags: media, export, import, migration, multisite
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.6
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -12,7 +12,7 @@ Move your media library to another site with a CSV file, or transfer media betwe
 
 == Description ==
 
-MediaTransit copies media library items from one WordPress site to another, keeping each file's year/month path so existing file URLs stay the same.
+MediaTransit copies media library items from one WordPress site to another. Each file keeps its year/month path inside the uploads folder, so its URL changes only to the target site's domain. If a different file already uses that path, the file is saved under a new name, and the ID mapping CSV lists every new URL.
 
 **Export**
 
@@ -85,7 +85,29 @@ Only when you import a CSV file with "Download files that are missing" ticked: f
 
 Export and import need the `manage_options` and `upload_files` capabilities (administrators). The network transfer needs `manage_network_options` (super admins).
 
+== Screenshots ==
+
+1. Export a media library to a CSV file, or import one from another site.
+2. A finished import: the result for each item, and the ID mapping download.
+3. Copy media between two sites of a multisite network.
+
 == Changelog ==
+
+= 1.0.6 - 2026-12-29 =
+
+* Security: Stricter checks on imported files
+* Security: Exported CSV files are safer to open in a spreadsheet
+* Fix: Import keeps backslashes in titles, captions and alt text
+* Fix: Import shows a clearer message when it finishes
+
+= 1.0.5 - 2026-12-29 =
+
+* Maintenance: Readme describes the screenshots
+
+= 1.0.4 - 2026-12-25 =
+
+* Fix: Readme description no longer says file URLs stay the same
+* Fix: Importer doesn't load core admin files itself
 
 = 1.0.3 - 2026-12-17 =
 

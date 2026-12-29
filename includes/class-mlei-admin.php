@@ -101,7 +101,8 @@ class MLEI_Admin {
 					'starting' => __( 'Preparing…', 'mediatransit' ),
 					/* translators: 1: rows done, 2: total rows. */
 					'progress' => __( '%1$s of %2$s processed', 'mediatransit' ),
-					'done'     => __( 'Finished.', 'mediatransit' ),
+					/* translators: 1: rows done, 2: total rows. */
+					'done'     => __( 'Finished: %1$s of %2$s processed.', 'mediatransit' ),
 					'error'    => __( 'The request failed. Check your connection and resume.', 'mediatransit' ),
 					'leave'    => __( 'The import is still running. Leave anyway?', 'mediatransit' ),
 					'noFile'   => __( 'Choose a CSV file first.', 'mediatransit' ),
