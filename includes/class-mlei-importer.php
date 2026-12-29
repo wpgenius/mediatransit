@@ -111,7 +111,7 @@ class MLEI_Importer {
 		}
 
 		if ( '' !== $result['old_url'] ) {
-			update_post_meta( $id, self::SOURCE_META, $result['old_url'] );
+			update_post_meta( $id, self::SOURCE_META, wp_slash( $result['old_url'] ) );
 		}
 
 		$result['new_id']  = $id;
@@ -181,6 +181,15 @@ class MLEI_Importer {
 		if ( '' === $file || 0 !== validate_file( $file ) || false !== strpos( $file, "\0" ) ) {
 			return new WP_Error( 'mlei_bad_path', __( 'The file path is not valid.', 'mediatransit' ) );
 		}
+
+		$parts = explode( '/', $file );
+		if ( in_array( '.', $parts, true ) ) {
+			return new WP_Error( 'mlei_bad_path', __( 'The file path is not valid.', 'mediatransit' ) );
+		}
+		// On a network, uploads/sites/ inside the main site's folder belongs to the subsites.
+		if ( is_multisite() && is_main_site() && 'sites' === strtolower( $parts[0] ) ) {
+			return new WP_Error( 'mlei_bad_path', __( 'The file path is not valid.', 'mediatransit' ) );
+		}
 		return $file;
 	}
 
@@ -215,6 +224,9 @@ class MLEI_Importer {
 		if ( ! wp_http_validate_url( $url ) ) {
 			return new WP_Error( 'mlei_bad_url', __( 'The source URL is not valid.', 'mediatransit' ) );
 		}
+		if ( is_multisite() && ! is_upload_space_available() ) {
+			return new WP_Error( 'mlei_quota', __( 'This site has used all of its upload space.', 'mediatransit' ) );
+		}
 
 		/**
 		 * Filters the timeout, in seconds, for downloading one file from its source URL.
@@ -232,6 +244,22 @@ class MLEI_Importer {
 		if ( ( empty( $check['type'] ) || empty( $check['ext'] ) ) && ! current_user_can( 'unfiltered_upload' ) ) {
 			wp_delete_file( $tmp );
 			return new WP_Error( 'mlei_download_type', __( 'The downloaded file does not match its file type.', 'mediatransit' ) );
+		}
+
+		// Core's filter for files added from a URL, so checks by other plugins (such as SVG sanitizers) run here too.
+		$checked = apply_filters(
+			'wp_handle_sideload_prefilter', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook, see _wp_handle_upload().
+			array(
+				'name'     => wp_basename( $file ),
+				'type'     => (string) $check['type'],
+				'tmp_name' => $tmp,
+				'error'    => 0,
+				'size'     => (int) filesize( $tmp ),
+			)
+		);
+		if ( ! empty( $checked['error'] ) ) {
+			wp_delete_file( $tmp );
+			return new WP_Error( 'mlei_download_refused', is_string( $checked['error'] ) ? $checked['error'] : __( 'This file was refused by an upload check on this site.', 'mediatransit' ) );
 		}
 
 		$path = self::place_file( $tmp, $file, $uploads, true );
@@ -311,13 +339,13 @@ class MLEI_Importer {
 			$post['post_date']     = get_date_from_gmt( $date_gmt );
 		}
 
-		$id = wp_insert_attachment( $post, $path, 0, true );
+		$id = wp_insert_attachment( wp_slash( $post ), $path, 0, true );
 		if ( is_wp_error( $id ) ) {
 			return $id;
 		}
 
 		if ( ! empty( $row['alt'] ) ) {
-			update_post_meta( $id, '_wp_attachment_image_alt', $row['alt'] );
+			update_post_meta( $id, '_wp_attachment_image_alt', wp_slash( $row['alt'] ) );
 		}
 
 		wp_raise_memory_limit( 'image' );
