@@ -10,6 +10,7 @@ Closes #
 - [ ] `composer lint`, `composer phpcs` and `composer phpstan` pass
 - [ ] `npm run lint` passes
 - [ ] Tried in WordPress (single site, and multisite for network changes)
+- [ ] Security: input validated and sanitized, output escaped, nonce and capability checks on every action (`composer security`)
 
 <!--
 Will merging this make a release? Only if the plugin zip changes, that is, a
